@@ -1,6 +1,6 @@
 {
 	"name": "eslint-try-rules",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "CLI tool for testing candidate ESLint rules against a codebase and reporting their impact without changing the existing ESLint configuration.",
 	"type": "module",
 	"license": "MIT",
