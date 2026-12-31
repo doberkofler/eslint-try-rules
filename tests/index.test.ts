@@ -1,5 +1,6 @@
 import {existsSync, readFileSync} from 'node:fs';
 import path from 'node:path';
+import {stripVTControlCharacters} from 'node:util';
 
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 
@@ -26,7 +27,7 @@ const captureConsole = (): {lines: string[]; errors: unknown[][]} => {
 	const lines: string[] = [];
 	const errors: unknown[][] = [];
 	vi.spyOn(console, 'log').mockImplementation((...consoleArguments: unknown[]) => {
-		lines.push(String(consoleArguments[0]));
+		lines.push(stripVTControlCharacters(String(consoleArguments[0])));
 	});
 	vi.spyOn(console, 'error').mockImplementation((...consoleArguments: unknown[]) => {
 		errors.push(consoleArguments);

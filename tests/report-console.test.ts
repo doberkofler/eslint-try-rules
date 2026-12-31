@@ -1,3 +1,5 @@
+import {stripVTControlCharacters} from 'node:util';
+
 import {afterEach, describe, expect, it, vi} from 'vitest';
 
 import {printConsoleReport} from '../src/report-console.ts';
@@ -17,7 +19,7 @@ const createResult = ({ruleId, ...overrides}: Partial<RuleResult> & Pick<RuleRes
 const captureReport = (results: RuleResult[], sortOption: 'rule' | 'severity'): string[] => {
 	const lines: string[] = [];
 	vi.spyOn(console, 'log').mockImplementation((...consoleArguments: unknown[]) => {
-		lines.push(String(consoleArguments[0]));
+		lines.push(stripVTControlCharacters(String(consoleArguments[0])));
 	});
 	printConsoleReport(results, sortOption);
 	return lines;
