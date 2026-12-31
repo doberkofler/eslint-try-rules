@@ -9,10 +9,12 @@ pnpm install
 ## Validation
 
 ```bash
+pnpm run typecheck
 pnpm run lint
+pnpm run format:check
 pnpm run build
 pnpm run test
-pnpm run ci
+pnpm run verify
 ```
 
 Run the example against the project's own source:
@@ -40,4 +42,8 @@ We follow the **Conventional Commits** specification. This is **enforced** by `c
 
 ## Release Process
 
-Release changes must use Conventional Commits. Creating tags, pushing, or publishing requires explicit approval.
+Releases are managed by `release-it` and require approval before pushing or publishing.
+
+```bash
+pnpm run release
+```

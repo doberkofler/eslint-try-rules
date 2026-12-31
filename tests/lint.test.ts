@@ -54,7 +54,7 @@ describe('runLint', () => {
 			filesCount: 2,
 		});
 		expect(noVariable?.details).toHaveLength(2);
-		expect(noVariable?.details.map((detail) => detail.filePath).toSorted()).toEqual(['src/a.js', 'src/b.js']);
+		expect(noVariable?.details.map((detail) => detail.filePath).toSorted((first, second) => first.localeCompare(second))).toEqual(['src/a.js', 'src/b.js']);
 		expect(noVariable?.details[0]).toMatchObject({line: 1, column: 1});
 		expect(noVariable?.details[0]?.message).toContain('Unexpected var');
 

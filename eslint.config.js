@@ -31,7 +31,10 @@ export default tseslint.config(
 			'jsdoc/require-param-type': 'off',
 			'jsdoc/require-returns-type': 'off',
 			'unicorn/filename-case': 'off',
+			'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+			'unicorn/no-exports-in-scripts': 'off',
 			'unicorn/no-process-exit': 'off',
+			'unicorn/single-line-block-comment-style': 'off',
 		},
 	},
 	{
@@ -42,6 +45,7 @@ export default tseslint.config(
 			'@typescript-eslint/no-empty-function': 'off',
 			'jsdoc/require-jsdoc': 'off',
 			'unicorn/no-null': 'off',
+			'unicorn/no-top-level-assignment-in-function': 'off',
 		},
 	},
 	{

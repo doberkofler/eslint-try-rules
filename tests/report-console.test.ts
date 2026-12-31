@@ -76,7 +76,7 @@ describe('printConsoleReport', () => {
 
 		const summaryIndex = lines.findIndex((line) => line.includes('Summary by Rule'));
 		const summaryLines = lines.slice(summaryIndex + 3, summaryIndex + 7);
-		expect(summaryLines.map((line) => line.split(' | ')[0]?.trim().slice(2))).toEqual(['a-rule', 'clean', 'm-heavy', 'z-rule']);
+		expect(summaryLines.map((line) => line.split(' | ', 1)[0]?.trim().slice(2))).toEqual(['a-rule', 'clean', 'm-heavy', 'z-rule']);
 	});
 
 	it('sorts by severity with rule identifier tie-breaking', () => {
@@ -84,7 +84,7 @@ describe('printConsoleReport', () => {
 		const summaryIndex = lines.findIndex((line) => line.includes('Summary by Rule'));
 		const summaryLines = lines.slice(summaryIndex + 3, summaryIndex + 7);
 
-		expect(summaryLines.map((line) => line.split(' | ')[0]?.trim().slice(2))).toEqual(['m-heavy', 'a-rule', 'z-rule', 'clean']);
+		expect(summaryLines.map((line) => line.split(' | ', 1)[0]?.trim().slice(2))).toEqual(['m-heavy', 'a-rule', 'z-rule', 'clean']);
 	});
 
 	it('reports zero totals for a clean result', () => {

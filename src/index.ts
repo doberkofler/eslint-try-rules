@@ -15,6 +15,7 @@ import {type OutputOption, type SortOption} from './types.ts';
 
 /** Package version reported by the CLI. */
 const VERSION = version;
+const OUTPUT_OPTIONS = new Set<string>(['console', 'html', 'both']);
 
 /**
  * Checks whether a requested sort option is supported.
@@ -28,7 +29,7 @@ const isSortOption = (value: string): value is SortOption => value === 'rule' ||
  * @param value - Requested output option.
  * @returns Whether the value is a supported output option.
  */
-const isOutputOption = (value: string): value is OutputOption => value === 'console' || value === 'html' || value === 'both';
+const isOutputOption = (value: string): value is OutputOption => OUTPUT_OPTIONS.has(value);
 
 /**
  * Main CLI execution.
@@ -50,8 +51,6 @@ export const main = async (): Promise<void> => {
 	program.parse();
 
 	const options = program.opts<{rules: string; config?: string; sort: string; output: string; silent?: boolean}>();
-	const patterns = program.args;
-	const cwd = process.cwd();
 	if (!isSortOption(options.sort)) {
 		throw new Error('Invalid sort option. Use "rule" or "severity".');
 	}
@@ -59,10 +58,13 @@ export const main = async (): Promise<void> => {
 		throw new Error('Invalid output option. Use "console", "html" or "both".');
 	}
 
+	const patterns = program.args;
+	const cwd = process.cwd();
 	const rules = parseRulesFile(path.resolve(cwd, options.rules));
 	if (options.silent !== true) {
+		const ruleCount = ansis.bold(String(Object.keys(rules).length));
 		console.log(`${ansis.bold.bgBlue.white(' ESLint Try Rules ')} ${ansis.dim(` v${VERSION}`)}`);
-		console.log(`${ansis.bold.blue('ℹ')} Starting eslint-try-rules for ${ansis.bold(String(Object.keys(rules).length))} rules...\n`);
+		console.log(`${ansis.bold.blue('ℹ')} Starting eslint-try-rules for ${ruleCount} rules...\n`);
 	}
 
 	const configPath = options.config ?? '';

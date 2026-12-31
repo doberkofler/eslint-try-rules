@@ -22,10 +22,10 @@ export const parseRulesFile = (filePath: string): Rules => {
 		return RulesSchema.parse(json);
 	} catch (error) {
 		if (error instanceof z.ZodError) {
-			throw new Error(`Invalid rules format: ${error.message}`);
+			throw new Error(`Invalid rules format: ${error.message}`, {cause: error});
 		}
 		if (error instanceof SyntaxError) {
-			throw new Error(`Failed to parse rules JSON: ${error.message}`);
+			throw new Error(`Failed to parse rules JSON: ${error.message}`, {cause: error});
 		}
 		throw error;
 	}

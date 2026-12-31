@@ -27,10 +27,10 @@ const createRuleFilter =
  */
 const processResults = (cwd: string, rules: Rules, results: ESLint.LintResult[]): RuleResult[] => {
 	const ruleMap = new Map<string, RuleResult>();
-	for (const ruleId of Object.keys(rules)) {
+	for (const [ruleId, config] of Object.entries(rules)) {
 		ruleMap.set(ruleId, {
 			ruleId,
-			config: rules[ruleId],
+			config,
 			errors: 0,
 			warnings: 0,
 			fixable: 0,
@@ -73,7 +73,7 @@ const processResults = (cwd: string, rules: Rules, results: ESLint.LintResult[])
 		}
 	}
 
-	const finalResults = [...ruleMap.values()];
+	const finalResults = ruleMap.values().toArray();
 	for (const result of finalResults) {
 		result.filesCount = new Set(result.details.map((detail) => detail.filePath)).size;
 	}
@@ -86,10 +86,10 @@ const processResults = (cwd: string, rules: Rules, results: ESLint.LintResult[])
  * @param rules - Rules to test.
  * @param patterns - File, directory, or glob patterns to lint.
  * @param configFile - Optional ESLint configuration file path.
- * @param silent - Whether to suppress progress messages.
+ * @param isSilent - Whether to suppress progress messages.
  * @returns Aggregated results grouped by rule.
  */
-export const runLint = async (cwd: string, rules: Rules, patterns: string[], configFile?: string, silent?: boolean): Promise<RuleResult[]> => {
+export const runLint = async (cwd: string, rules: Rules, patterns: string[], configFile?: string, isSilent?: boolean): Promise<RuleResult[]> => {
 	const eslint = new ESLint({
 		cwd,
 		cache: false,
@@ -98,7 +98,7 @@ export const runLint = async (cwd: string, rules: Rules, patterns: string[], con
 		ruleFilter: createRuleFilter(rules),
 	});
 
-	if (silent !== true) {
+	if (isSilent !== true) {
 		console.log('Searching for files...');
 	}
 	const allFiles = await glob(
@@ -124,7 +124,7 @@ export const runLint = async (cwd: string, rules: Rules, patterns: string[], con
 		}
 	}
 	if (filesToLint.length === 0) {
-		if (silent !== true) {
+		if (isSilent !== true) {
 			console.log('No files found to lint.');
 		}
 		return [];
@@ -136,7 +136,7 @@ export const runLint = async (cwd: string, rules: Rules, patterns: string[], con
 		barIncompleteChar: '░',
 		hideCursor: true,
 	});
-	if (silent !== true) {
+	if (isSilent !== true) {
 		progressBar.start(filesToLint.length, 0);
 	}
 
@@ -146,11 +146,11 @@ export const runLint = async (cwd: string, rules: Rules, patterns: string[], con
 		const chunk = filesToLint.slice(index, index + chunkSize);
 		const chunkResults = await eslint.lintFiles(chunk);
 		allResults.push(...chunkResults);
-		if (silent !== true) {
+		if (isSilent !== true) {
 			progressBar.update(Math.min(index + chunkSize, filesToLint.length));
 		}
 	}
-	if (silent !== true) {
+	if (isSilent !== true) {
 		progressBar.stop();
 	}
 	return processResults(cwd, rules, allResults);

@@ -19,10 +19,7 @@ const sortByRuleId = (first: RuleResult, second: RuleResult): number => first.ru
 const sortBySeverity = (first: RuleResult, second: RuleResult): number => {
 	const totalFirst = first.errors + first.warnings;
 	const totalSecond = second.errors + second.warnings;
-	if (totalFirst !== totalSecond) {
-		return totalSecond - totalFirst;
-	}
-	return sortByRuleId(first, second);
+	return totalFirst === totalSecond ? sortByRuleId(first, second) : totalSecond - totalFirst;
 };
 
 /**
