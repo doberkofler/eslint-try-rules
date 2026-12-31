@@ -1,0 +1,7 @@
+{
+	// Keep this example focused on rules with locally available implementations.
+	"@typescript-eslint/no-explicit-any": "error",
+	"curly": "error",
+	"no-console": "warn",
+	"no-var": "error"
+}

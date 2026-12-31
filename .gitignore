@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+*.tgz
+eslint-try-rules.html
+.vscode/*
+.DS_Store
