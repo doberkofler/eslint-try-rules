@@ -1,6 +1,7 @@
 node_modules
 dist
 coverage
+/.dependency-maintainer.lock/
 pnpm-lock.yaml
 eslint-try-rules.html
 README.md
