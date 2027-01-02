@@ -61,8 +61,8 @@ importers:
         specifier: 9.4.3
         version: 9.4.3
       eslint-plugin-jsdoc:
-        specifier: 65.12.0
-        version: 65.12.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+        specifier: 65.12.1
+        version: 65.12.1(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint-plugin-regexp:
         specifier: 3.3.3
         version: 3.3.3(eslint@10.17.0(jiti@2.7.0))
@@ -1453,8 +1453,8 @@ packages:
     engines: {node: '>=6.0'}
     hasBin: true
 
-  eslint-plugin-jsdoc@65.12.0:
-    resolution: {integrity: sha512-QcE14wjpGWnvZ1KpBZBlNj+Nwd8HfwQLqra6lY82De3hYg3K3uIGaI1UW+avz1TIGHQvRsGGgCepixrt/neuGQ==}
+  eslint-plugin-jsdoc@65.12.1:
+    resolution: {integrity: sha512-uAvRoer/jFmY+JbRzL8O5RwSqgTvSOblyVDLUubUJV469mzldjYaOBBCgKG99l64tUPKGSj2NdQ5saO2Qw2OFQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -3664,7 +3664,7 @@ snapshots:
     optionalDependencies:
       source-map: 0.6.1
 
-  eslint-plugin-jsdoc@65.12.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
+  eslint-plugin-jsdoc@65.12.1(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
       '@es-joy/escodegen': 5.0.2
       '@es-joy/jsdoccomment': 1.2.15
